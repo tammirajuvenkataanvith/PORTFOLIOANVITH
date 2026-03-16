@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>THE HERALD — Daily News</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --ink: #111;
+      --paper: #f9f5ef;
+      --cream: #f0ebe1;
+      --rule: #d4c9b5;
+      --red: #c0392b;
+      --muted: #7a7060;
+    }
+
+    /* Reset & Base */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-size: .9rem;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* TICKER */
+    .ticker {
+      background: var(--ink);
+      color: #fff;
+      display: flex;
+      overflow: hidden;
+      font-size: .72rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .tick-lbl {
+      background: var(--red);
+      padding: 7px 16px;
+      font-weight: 600;
+      text-transform: uppercase;
+      flex-shrink: 0;
+      white-space: nowrap;
+      letter-spacing: .08em;
+      position: relative;
+      z-index: 2;
+    }
+
+    .tick-track {
+      display: flex;
+      gap: 60px;
+      animation: slide 40s linear infinite;
+      white-space: nowrap;
+      padding: 7px 20px;
+    }
+
+    .tick-track span::before {
+      content: "◆  ";
+      color: var(--red);
+      margin-right: 8px;
+    }
+
+    @keyframes slide {
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* MASTHEAD */
+    .masthead {
+      text-align: center;
+      padding: 30px 20px 20px;
+      border-bottom: 3px double var(--ink);
+    }
+
+    .masthead small {
+      font-size: .68rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .masthead h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 8vw, 5rem);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .masthead h1 em {
+      color: var(--red);
+      font-style: italic;
+    }
+
+    .masthead p {
+      font-size: .7rem;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 10px;
+      opacity: 0.8;
+    }
+
+    /* MAIN NAV */
+    nav.main-nav {
+      display: flex;
+      justify-content: center;
+      border-bottom: 1px solid var(--rule);
+      overflow-x: auto;
+      scrollbar-width: none;
+      background: var(--paper);
+    }
+
+    nav.main-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    nav.main-nav a {
+      font-size: .72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--ink);
+      text-decoration: none;
+      padding: 14px 20px;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      transition: 0.2s;
+    }
+
+    nav.main-nav a:hover,
+    nav.main-nav a.on {
+      color: var(--red);
+      border-color: var(--red);
+      background: var(--cream);
+    }
+
+    /* LAYOUT WRAPPER */
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* SECTION HEADERS */
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 35px 0 15px;
+      font-size: .7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .2em;
+      color: var(--muted);
+    }
+
+    .sec-head hr {
+      flex: 1;
+      border: none;
+      border-top: 1px solid var(--rule);
+    }
+
+    .sec-head .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* UNIVERSAL GRID SYSTEM */
+    .grid {
+      display: grid;
+      gap: 1px;
+      background: var(--rule);
+      border: 1px solid var(--rule);
+    }
+
+    /* SHARED ARTICLE STYLES */
+    .tag {
+      display: inline-block;
+      font-size: .6rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      padding: 3px 10px;
+      color: #fff;
+      border-radius: 2px;
+      margin-bottom: 12px;
+    }
+
+    a.nl {
+      color: inherit;
+      text-decoration: none;
+      display: block;
+      height: 100%;
+    }
+
+    a.nl:hover h2,
+    a.nl:hover h3 {
+      color: var(--red);
+    }
+
+    .by {
+      font-size: .68rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    .by b {
+      color: var(--ink);
+    }
+
+    /* PHOTOS */
+    .photo {
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+      background: #ddd;
+    }
+
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: 0.5s ease;
+      filter: sepia(15%) contrast(1.1);
+    }
+
+    .photo:hover img {
+      transform: scale(1.03);
+      filter: sepia(0%) contrast(1);
+    }
+
+    .photo-caption {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      background: rgba(0, 0, 0, 0.6);
+      color: #fff;
+      font-size: 0.5rem;
+      padding: 4px 8px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* ═══ HEADLINES SECTION ═══ */
+    .hl-grid {
+      grid-template-columns: 2fr 1fr;
+    }
+
+    .hl-main {
+      background: var(--paper);
+      padding: 30px;
+    }
+
+    .hl-main .photo {
+      height: 400px;
+      margin-bottom: 25px;
+    }
+
+    .hl-main h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      line-height: 1.1;
+      margin-bottom: 15px;
+      font-weight: 900;
+    }
+
+    .hl-main p {
+      font-size: 1.05rem;
+      color: #444;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .hl-side-wrap {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .hl-sub {
+      background: var(--paper);
+      padding: 20px;
+      flex: 1;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .hl-sub:last-child {
+      border-bottom: none;
+    }
+
+    .hl-sub h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    /* ═══ SPORTS SECTION ═══ */
+    .sp-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .sp-card {
+      background: var(--paper);
+      padding: 20px;
+      transition: 0.3s;
+    }
+
+    .sp-card:hover {
+      background: var(--cream);
+    }
+
+    .sp-card .photo {
+      height: 200px;
+      margin-bottom: 15px;
+    }
+
+    .score {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: #1a5c2a;
+      margin-bottom: 5px;
+    }
+
+    /* ═══ FOOTER ═══ */
+    footer {
+      background: #111;
+      color: #888;
+      padding: 60px 0 30px;
+      margin-top: 60px;
+    }
+
+    .f-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      border-bottom: 1px solid #222;
+      padding-bottom: 40px;
+    }
+
+    .f-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+
+    .f-brand em {
+      color: var(--red);
+    }
+
+    .f-col-title {
+      font-size: .7rem;
+      font-weight: 600;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+    }
+
+    .f-col a {
+      display: block;
+      color: #888;
+      text-decoration: none;
+      margin-bottom: 10px;
+      font-size: .8rem;
+    }
+
+    .f-col a:hover {
+      color: var(--red);
+    }
+
+    .f-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 30px;
+      font-size: .65rem;
+    }
+
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 992px) {
+
+      .hl-grid,
+      .sp-grid,
+      .f-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hl-main .photo {
+        height: 300px;
+      }
+    }
+
+    /* MODAL SYSTEM */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 20px;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--paper);
+      max-width: 800px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      border: 1px solid var(--rule);
+      box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5);
+      transform: translateY(20px);
+      transition: transform 0.4s ease;
+    }
+
+    .modal-overlay.open .modal-box {
+      transform: translateY(0);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: var(--red);
+      color: #fff;
+      border: none;
+      width: 40px;
+      height: 40px;
+      font-size: 1.5rem;
+      cursor: pointer;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s;
+    }
+
+    .modal-close:hover {
+      background: var(--ink);
+      transform: rotate(90deg);
+    }
+
+    .modal-hero {
+      width: 100%;
+      height: 350px;
+      position: relative;
+      background: #eee;
+    }
+
+    .modal-hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: sepia(10%);
+    }
+
+    .modal-content {
+      padding: 40px;
+    }
+
+    .modal-content h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      line-height: 1.1;
+      margin-bottom: 20px;
+      font-weight: 900;
+    }
+
+    .modal-content .modal-meta {
+      font-size: .8rem;
+      color: var(--muted);
+      margin-bottom: 25px;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 15px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .modal-content .modal-text {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #333;
+    }
+
+    .modal-content .modal-text p {
+      margin-bottom: 20px;
+    }
+
+    /* ADS */
+    .ad-banner {
+      background: var(--cream);
+      border: 1px dashed var(--rule);
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    .ad-label {
+      position: absolute;
+      top: 5px;
+      left: 10px;
+      font-size: 0.5rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 1px;
+    }
+
+    .ad-content h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      margin-bottom: 5px;
+    }
+
+    .ad-content p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .ad-btn {
+      background: var(--ink);
+      color: #fff;
+      border: none;
+      padding: 8px 20px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+    }
+
+    .ad-side {
+      background: #fff;
+      border: 1px solid var(--rule);
+      padding: 20px;
+      margin-top: 20px;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="ticker">
+    <div class="tick-lbl">Breaking</div>
+    <div class="tick-track">
+      <span>UN Security Council holds emergency session on Middle East crisis</span>
+      <span>Federal Reserve signals pause on rate hikes through Q2</span>
+      <span>Champions League quarter-final draw set for Thursday</span>
+      <span>Tech giants face new antitrust legislation in Brussels</span>
+      <span>UN Security Council holds emergency session on Middle East crisis</span>
+      <span>Federal Reserve signals pause on rate hikes through Q2</span>
+      <span>Champions League quarter-final draw set for Thursday</span>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <small><span id="current-date"></span> &nbsp;·&nbsp; Est. 1892</small>
+    <h1>THE <em>HERALD</em></h1>
+    <p>Truth &nbsp;·&nbsp; Clarity &nbsp;·&nbsp; Independence</p>
+  </header>
+
+  <nav class="main-nav">
+    <a href="#" class="on">Home</a>
+    <a href="#headlines">Headlines</a>
+    <a href="#politics">Politics</a>
+    <a href="#sports">Sports</a>
+    <a href="#science">Science</a>
+    <a href="#business">Business</a>
+    <a href="#opinion">Opinion</a>
+  </nav>
+
+  <main class="wrap">
+
+    <section id="headlines">
+      <div class="sec-head">
+        <div class="dot" style="background:var(--red)"></div>
+        Top Headlines
+        <hr>
+      </div>
+      <div class="grid hl-grid">
+        <article class="hl-main">
+          <a class="nl" href="javascript:void(0)"
+            onclick="openNewsModal('Global Leaders Convene in Geneva for Emergency Climate Summit','Breaking News','By Eleanor Marsh · 2h ago', `<p>GENEVA — In an extraordinary session convened by the United Nations, world leaders have gathered at the Palais des Nations to address the accelerating climate crisis. The summit follows three consecutive months of record-breaking global temperatures that have defied previous scientific models.</p><p>Secretary-General Antonio Guterres warned in his opening statement that the 'era of global boiling' has shifted into a new, more dangerous phase. Delegates are tasked with negotiating a revised set of emission targets that move the deadline for carbon neutrality forward by nearly a decade.</p><p>Developing nations are calling for increased financial assistance from G7 countries to manage the immediate impact of extreme weather events, which have ravaged agricultural yields across the global south in the past year alone.</p>`, 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1000')">
+            <div class="photo">
+              <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1000" alt="Summit">
+              <div class="photo-caption">REUTERS / GENEVA</div>
+            </div>
+            <div class="tag" style="background:var(--red)">Breaking News</div>
+            <h2>Global Leaders Convene in Geneva for Emergency Climate Summit as Temperatures Shatter Records</h2>
+            <p>World leaders gathered under unprecedented pressure as January 2026 became the hottest month in recorded
+              history, forcing an unscheduled summit to accelerate emissions targets.</p>
+            <div class="by">By <b>Eleanor Marsh</b> &nbsp;·&nbsp; 2h ago</div>
+          </a>
+        </article>
+
+        <div class="hl-side-wrap">
+          <article class="hl-sub">
+            <a class="nl" href="javascript:void(0)"
+              onclick="openNewsModal('Inflation Cools to 2.1% — First Time Below Target Since 2021', 'Economy', 'By P. Winters', `<p>WASHINGTON — The Bureau of Labor Statistics reported this morning that the Consumer Price Index (CPI) rose just 2.1% over the last 12 months, the lowest reading since the inflationary spike of 2021 began.</p><p>Core inflation, which excludes volatile food and energy components, also showed significant moderation. Economists suggest this data provides the Federal Reserve with the necessary ammunition to consider a 25-basis-point interest rate cut in their upcoming June meeting.</p>`, '')">
+              <div class="tag" style="background:#1a3a5c">Economy</div>
+              <h3>Inflation Cools to 2.1% — First Time Below Target Since 2021</h3>
+              <p>Energy costs fall for a third month, raising hopes of a rate cut before the summer break.</p>
+              <div class="by">By <b>P. Winters</b></div>
+            </a>
+          </article>
+          <article class="hl-sub">
+            <a class="nl" href="javascript:void(0)"
+              onclick="openNewsModal('Global Gas Prices Hit 5-Year Low Amidst Supply Surge', 'Economy', 'By R. Miller', `<p>LONDON — Natural gas prices in the European and Asian markets have plummeted to levels not seen since 2018. A combination of a milder-than-expected winter and a significant surge in LNG (Liquefied Natural Gas) production from the United States and Qatar has created a supply surplus.</p><p>This drop in energy costs is expected to further dampen global inflation and provide much-needed relief to energy-intensive industries, which have struggled with high overhead costs for several years.</p>`, '')">
+              <div class="tag" style="background:#2980b9">Economy</div>
+              <h3>Global Gas Prices Hit 5-Year Low Amidst Supply Surge</h3>
+              <p>Milder weather and increased production lead to a significant drop in wholesale energy costs.</p>
+              <div class="by">By <b>R. Miller</b></div>
+            </a>
+          </article>
+          <article class="hl-sub">
+            <a class="nl" href="javascript:void(0)"
+              onclick="openNewsModal('OpenAI Unveils GPT-6, Claims Human-Level Reasoning', 'Technology', 'By S. Chen', `<p>SILICON VALLEY — In a surprise developer keynote, OpenAI CEO Sam Altman unveiled GPT-6, the next generation of their large language model. Unlike its predecessors, GPT-6 features a rewritten architecture designed for multi-step logical reasoning and 'internal verification' of its own outputs.</p><p>Initial benchmarks show the model solving high-level symbolic math problems and complex coding architecture tasks that previously required human intervention. While the capabilities are staggering, the announcement has immediately triggered new calls for international AI governance frameworks.</p>`, '')">
+              <div class="tag" style="background:#5c3a1a">Technology</div>
+              <h3>OpenAI Unveils GPT-6, Claims Human-Level Reasoning</h3>
+              <p>The new model passed every standardized benchmark, reigniting global debate on AI safety.</p>
+              <div class="by">By <b>S. Chen</b></div>
+            </a>
+          </article>
+          <article class="hl-sub">
+            <a class="nl" href="javascript:void(0)"
+              onclick="openNewsModal('Apple Announces Foldable iPhone Concept \'iPhone Flex\'', 'Technology', 'By M. Jobs', `<p>CUPERTINO — Apple has officially teased its first foldable device, the \'iPhone Flex\', during its spring hardware event. The device features a revolutionary \'living hinge\' that eliminates the crease commonly seen in current foldable displays.</p><p>Industry analysts expect a late 2026 release, marking Apple\'s entry into the foldable market. The device is rumored to use a hybrid OLED display technology that offers both durability and vibrant color accuracy.</p>`, '')">
+              <div class="tag" style="background:#8e44ad">Technology</div>
+              <h3>Apple Announces Foldable iPhone Concept 'iPhone Flex'</h3>
+              <p>The tech giant finally enters the foldable market with a focus on durability and 'crease-less' design.
+              </p>
+              <div class="by">By <b>M. Jobs</b></div>
+            </a>
+          </article>
+
+          <!-- Sidebar Ad -->
+          <div class="ad-side">
+            <div class="ad-label">Advertisement</div>
+            <div class="ad-content">
+              <h4>ARTMARKET.</h4>
+              <p>Collect art that moves you. Limited time 20% discount.</p>
+              <button class="ad-btn" onclick="window.location.href='../finalproject/index.html'">View Gallery</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ad-banner" style="margin-top: 40px;">
+      <div class="ad-label">Sponsored</div>
+      <div class="ad-content">
+        <h4>Experience the Future of Flying</h4>
+        <p>Luxury redefined. Book your next journey with SkyLuxe Private Jets.</p>
+        <button class="ad-btn">Learn More</button>
+      </div>
+    </div>
+
+    <section id="politics">
+      <div class="sec-head">
+        <div class="dot" style="background:#2c3e50"></div>
+        World Politics
+        <hr>
+      </div>
+      <div class="grid hl-grid">
+        <article class="hl-main">
+          <a class="nl" href="javascript:void(0)"
+            onclick="openNewsModal('Historic Turnout Expected in Delhi as General Elections Reach Final Phase', 'Elections 2026', 'By Amit Sharma · 4h ago', `<p>NEW DELHI — India is witnessing what officials describe as an unprecedented mobilization of the electorate in the final phase of the 2026 General Elections. Despite sweltering temperatures across the capital, long queues formed at polling stations before dawn, with first-time voters leading the surge.</p><p>Chief Election Commissioner Rajiv Kumar stated that preliminary data suggests a potential record-breaking turnout, surpassing the 67% seen in previous cycles. Election observers highlight that economic stability and digital infrastructure have been the primary drivers of voter sentiment during this campaign.</p><p>Final results are expected by Friday evening, once the electronic voting machines from remote regions are successfully tallied at centralized counting centers.</p>`, 'https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=1000')">
+            <div class="photo">
+              <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=1000" alt="Elections">
+              <div class="photo-caption">AFP / NEW DELHI</div>
+            </div>
+            <div class="tag" style="background:#2c3e50">Elections 2026</div>
+            <h2>Historic Turnout Expected in Delhi as General Elections Reach Final Phase</h2>
+            <p>Over 900 million citizens have cast their votes in what is being called the most consequential election
+              in the nation's democratic history, with exit polls suggesting a tight race.</p>
+            <div class="by">By <b>Amit Sharma</b> &nbsp;·&nbsp; 4h ago</div>
+          </a>
+        </article>
+
+        <div class="hl-side-wrap">
+          <article class="hl-sub">
+            <a class="nl" href="javascript:void(0)"
+              onclick="openNewsModal('EU-Asia Trade Pact Finalized After Decade of Negotiations', 'Diplomacy', 'By Lars V.', `<p>BRUSSELS — The European Union and a bloc of Asian nations have finally put pen to paper on a historic trade agreement that has been in the works for over ten years. The pact aims to eliminate 95% of all tariffs on traded goods, with a particular focus on renewable energy technologies and semiconductor components.</p>`, '')">
+              <div class="tag" style="background:#34495e">Diplomacy</div>
+              <h3>EU-Asia Trade Pact Finalized After Decade of Negotiations</h3>
+              <p>The deal aims to eliminate tariffs on green technology and electronics, sparking market rallies.</p>
+              <div class="by">By <b>Lars V.</b></div>
+            </a>
+          </article>
+          <article class="hl-sub">
+            <a class="nl" href="javascript:void(0)"
+              onclick="openNewsModal('UN Peace Talks Resurface for Eastern Europe Borders', 'Diplomacy', 'By K. Annan', `<p>NEW YORK — High-level diplomats from the United Nations have announced a new round of peace negotiations aimed at resolving the long-standing border disputes in Eastern Europe. The talks, scheduled to take place in Oslo, will include representatives from all major stakeholders in the region.</p><p>While previous attempts have stalled, the current mediator expresses \'cautious optimism\' due to a newfound willingness for economic cooperation across the conflict lines.</p>`, '')">
+              <div class="tag" style="background:#16a085">Diplomacy</div>
+              <h3>UN Peace Talks Resurface for Eastern Europe Borders</h3>
+              <p>New round of high-level negotiations announced for Oslo, focused on regional stability.</p>
+              <div class="by">By <b>K. Annan</b></div>
+            </a>
+          </article>
+          <article class="hl-sub">
+            <a class="nl" href="javascript:void(0)"
+              onclick="openNewsModal('New Cybersecurity Law Targets Cross-Border Data Privacy', 'Policy', 'By J. Miller', `<p>WASHINGTON — A new bipartisan cybersecurity bill has been signed into law, introducing the strictest data privacy regulations since the turn of the century. The law mandates that sensitive personal data of citizens must be stored on servers located within the country, aiming to reduce the risk of foreign data breaches.</p>`, '')">
+              <div class="tag" style="background:#7f8c8d">Policy</div>
+              <h3>New Cybersecurity Law Targets Cross-Border Data Privacy</h3>
+              <p>The legislation would require tech firms to localize data storage, raising concerns from silicon valley
+                giants.</p>
+              <div class="by">By <b>J. Miller</b></div>
+            </a>
+          </article>
+          <article class="hl-sub">
+            <a class="nl" href="javascript:void(0)"
+              onclick="openNewsModal('New Tax Incentives Proposed for Electric Vehicle Buyers', 'Policy', 'By G. Newsom', `<p>SACRAMENTO — A sweeping new policy proposal aims to double the current tax credits for electric vehicle buyers by 2027. The plan focuses on middle-income households, offering up to $15,000 for the purchase of new zero-emission vehicles manufactured locally.</p><p>Proponents argue this will accelerate the transition to green energy, while critics raise concerns about the long-term impact on infrastructure funding from fuel taxes.</p>`, '')">
+              <div class="tag" style="background:#e67e22">Policy</div>
+              <h3>New Tax Incentives Proposed for Electric Vehicle Buyers</h3>
+              <p>Government outlines plan to double green vehicle subsidies for middle-income families.</p>
+              <div class="by">By <b>G. Newsom</b></div>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="sports">
+      <div class="sec-head">
+        <div class="dot" style="background:#1a5c2a"></div>
+        Sports
+        <hr>
+      </div>
+      <div class="grid sp-grid">
+        <article class="sp-card">
+          <a class="nl" href="https://www.espn.com/soccer/league/_/name/uefa.champions" target="_blank">
+            <div class="photo"><img src="https://images.unsplash.com/photo-1518091043644-c1d4457512c6?w=600"></div>
+            <div class="score">4 — 1</div>
+            <h3>Real Madrid Dismantle Bayern Munich</h3>
+            <p>Bellingham netted twice as Madrid cruised into the semi-finals at the Bernabéu. <br><b>Read full report
+                on ESPN →</b></p>
+          </a>
+        </article>
+        <article class="sp-card">
+          <a class="nl" href="https://www.espncricinfo.com" target="_blank">
+            <div class="photo"><img src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=600"></div>
+            <div class="score">287/6</div>
+            <h3>India Post Dominant Score vs England</h3>
+            <p>Rohit Sharma's unbeaten century puts India firmly in command in the Third Test. <br><b>View Scorecard on
+                Cricinfo →</b></p>
+          </a>
+        </article>
+        <article class="sp-card">
+          <a class="nl" href="https://www.nba.com/playoffs" target="_blank">
+            <div class="photo"><img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?w=600"></div>
+            <div class="score">118 — 112</div>
+            <h3>Lakers Edge Celtics in Overtime Thriller</h3>
+            <p>LeBron James' 41-point masterclass secured a pulsating NBA Playoffs win. <br><b>Watch Highlights on
+                NBA.com →</b></p>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <section id="science">
+      <div class="sec-head">
+        <div class="dot" style="background:#2980b9"></div>
+        Science & Environment
+        <hr>
+      </div>
+      <div class="grid sp-grid">
+        <article class="sp-card">
+          <a class="nl" href="javascript:void(0)"
+            onclick="openNewsModal('JWST Discovers Signs of Atmosphere on TRAPPIST-1e', 'Space', 'NASA / ESA', `<p>OUTER SPACE — The James Webb Space Telescope has achieved yet another milestone in the search for life beyond Earth. Data transmitted this week confirms the presence of a stable atmosphere on TRAPPIST-1e, a rocky exoplanet orbiting a cool red dwarf star 40 light-years away.</p><p>Scientists identified significant concentrations of methane and carbon dioxide, which are key chemical markers that could indicate biological processes or at least the potential for liquid water. 'This is the most promising terrestrial atmosphere we have ever witnessed,' said Lead Researcher Dr. Amelia Vance.</p>`, 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600')">
+            <div class="photo"><img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600"></div>
+            <h3>JWST Discovers Signs of Atmosphere on TRAPPIST-1e</h3>
+            <p>The infrared telescope has detected carbon dioxide and methane, pointing to potential habitability.</p>
+            <div class="by">By <b>Dr. A. Vance</b></div>
+          </a>
+        </article>
+        <article class="sp-card">
+          <a class="nl" href="javascript:void(0)"
+            onclick="openNewsModal('Fusion Energy Breakthrough', 'Science', 'By Kim Min-jee', `<p>SEOUL — Scientists at the Korea Institute of Fusion Energy have announced a world-record sustainment of nuclear fusion. The 'KSTAR' artificial sun maintained a plasma temperature of 100 million degrees Celsius for a full 10 minutes, doubling the previous record.</p><p>This breakthrough brings the dream of clean, limitless fusion energy one step closer to commercial reality, potentially replacing fossil fuels within our lifetime.</p>`, 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=600')">
+            <div class="photo"><img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=600"></div>
+            <h3>Fusion Energy Breakthrough: Sustained Ignition for 10 Minutes</h3>
+            <p>Korean scientists have achieved a major milestone in clean energy, holding plasma at 100M degrees.</p>
+            <div class="by">By <b>Kim Min-jee</b></div>
+          </a>
+        </article>
+        <article class="sp-card">
+          <a class="nl" href="javascript:void(0)"
+            onclick="openNewsModal('Great Barrier Reef Resilience', 'Environment', 'By Sarah Jenkins', `<p>QUEENSLAND — A comprehensive study by the Institute of Marine Science has revealed a surprising surge in coral recovery across the northern stretches of the Great Barrier Reef. Despite warming waters, certain species of Acropora coral have shown rapid growth, restoring the reef's structural complexity.</p>`, 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600')">
+            <div class="photo"><img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600"></div>
+            <h3>Great Barrier Reef Shows Surprising Resilience</h3>
+            <p>A new survey finds record coral cover in northern sectors, though warming oceans remain a threat.</p>
+            <div class="by">By <b>Sarah Jenkins</b></div>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <section id="business">
+      <div class="sec-head">
+        <div class="dot" style="background:#f39c12"></div>
+        Business & Markets
+        <hr>
+      </div>
+      <div class="grid sp-grid">
+        <article class="sp-card">
+          <a class="nl" href="javascript:void(0)"
+            onclick="openNewsModal('Silicon Valley Bank 2.0? Regional Banks Face Liquidity Crunch', 'Business', 'By Marcus Reed', `<p>NEW YORK — Investors are on high alert as several regional banks reported significant declines in liquidity this quarter. The Federal Reserve's stance on maintaining high interest rates has put pressure on bond portfolios, leading to concerns about a repeat of the 2023 banking crisis.</p><p>Treasury Secretary Janet Yellen stated that the banking system remains 'resilient and sound,' yet market analysts suggest that smaller institutions may need to pursue mergers to stabilize their capital foundations.</p>`, 'https://images.unsplash.com/photo-1628157588553-5eeea00af15c?w=600')">
+            <div class="photo"><img src="https://images.unsplash.com/photo-1628157588553-5eeea00af15c?w=600"></div>
+            <h3>Silicon Valley Bank 2.0? Regional Banks Face Liquidity Crunch</h3>
+            <p>Rising interest rates continue to strain balance sheets, prompting federal regulators to intervene.</p>
+            <div class="by">By <b>Marcus Reed</b></div>
+          </a>
+        </article>
+        <article class="sp-card">
+          <a class="nl" href="javascript:void(0)"
+            onclick="openNewsModal('Global Supply Chain Shifts Toward Friend-Shoring', 'Trade', 'By Julia Chen', `<p>GUADALAJARA — The map of global manufacturing is being redrawn. In a trend dubbed 'friend-shoring,' Western corporations are increasingly shifting production to geopolitically stable allies like Mexico and Vietnam, reducing their reliance on complex and often fragile trans-Pacific supply chains.</p>`, 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600')">
+            <div class="photo"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600"></div>
+            <h3>Global Supply Chain Shifts Toward 'Friend-Shoring'</h3>
+            <p>Manufacturing is moving from China to Vietnam and Mexico as geopolitics reshape trade routes.</p>
+            <div class="by">By <b>Julia Chen</b></div>
+          </a>
+        </article>
+        <article class="sp-card">
+          <a class="nl" href="javascript:void(0)"
+            onclick="openNewsModal('Crypto Markets Reach New All-Time Highs', 'Finance', 'Crypto Staff', `<p>LONDON — Bitcoin and Ethereum have shattered through previous resistance levels to reach new all-time highs this morning. The rally is being attributed to the approval of several institutional exchange-traded funds (ETFs) and a growing consensus that digital assets are becoming a staple of a diversified portfolio.</p>`, 'https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=600')">
+            <div class="photo"><img src="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=600"></div>
+            <h3>Crypto Markets Reach New All-Time Highs</h3>
+            <p>Ethereum ETFs see record inflows as institutional adoption of blockchain technology accelerates.</p>
+            <div class="by">By <b>Crypto Staff</b></div>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <section id="opinion">
+      <div class="sec-head">
+        <div class="dot" style="background:#8e44ad"></div>
+        Opinion
+        <hr>
+      </div>
+      <div class="grid sp-grid">
+        <article class="sp-card">
+          <a class="nl" href="javascript:void(0)"
+            onclick="openNewsModal('The Case for Universal Basic Income in the AI Era', 'Opinion', 'By David Brooks', `<p>OPINION — As artificial intelligence begins to outperform human labor in increasingly complex tasks, the fundamental structure of our economy faces an existential challenge. Universal Basic Income (UBI) is no longer a utopian dream but a necessary floor to ensure social stability.</p><p>By decoupling survival from labor, we can foster a new era of human creativity and lifelong learning, ensuring that the fruits of the AI revolution are shared broadly across society rather than concentrating in the hands of a few.</p>`, 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=600')">
+            <h3>The Case for Universal Basic Income in the AI Era</h3>
+            <p>As automation displaces traditional labor, we must rethink the social contract between citizens and the
+              state.</p>
+            <div class="by">By <b>David Brooks</b></div>
+          </a>
+        </article>
+        <article class="sp-card">
+          <a class="nl" href="javascript:void(0)"
+            onclick="openNewsModal('Why Urban Gardening is the Future of Sustainable Cities', 'Opinion', 'By Elena Rodriguez', `<p>OPINION — The concrete jungles we inhabit must become green oases. Urban gardening isn't just about fresh tomatoes; it's about reducing heat islands, managing stormwater, and reconnecting urban populations with the food systems they depend on.</p>`)">
+            <h3>Why Urban Gardening is the Future of Sustainable Cities</h3>
+            <p>Vertical farms and community gardens are more than just a hobby; they are essential for food security.
+            </p>
+            <div class="by">By <b>Elena Rodriguez</b></div>
+          </a>
+        </article>
+        <article class="sp-card">
+          <a class="nl" href="javascript:void(0)"
+            onclick="openNewsModal('Opinion: The Decay of Public Discourse and How to Fix It', 'Opinion', 'The Editorial Board', `<p>EDITORIAL — The digital age has brought us connection, but it has also fractured our ability to speak across tribal lines. Restoring our public square requires a commitment to intellectual humility and the difficult task of engaging with ideas we find uncomfortable.</p>`)">
+            <h3>Opinion: The Decay of Public Discourse and How to Fix It</h3>
+            <p>Restoring civility requires us to look beyond tribalism and engage with opposing viewpoints in good
+              faith.</p>
+            <div class="by">By <b>The Editorial Board</b></div>
+          </a>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL STRUCTURE -->
+  <div class="modal-overlay" id="news-modal" onclick="if(event.target==this) closeNewsModal()">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeNewsModal()">&times;</button>
+      <div class="modal-hero">
+        <img id="m-img" src="" alt="News Image">
+      </div>
+      <div class="modal-content">
+        <div class="modal-meta">
+          <span id="m-tag" style="color:var(--red); font-weight:700;"></span> &nbsp;·&nbsp;
+          <span id="m-by"></span>
+        </div>
+        <h2 id="m-title"></h2>
+        <div id="m-content" class="modal-text"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <div class="f-grid">
+        <div class="f-col">
+          <div class="f-brand">THE <em>HERALD</em></div>
+          <p>Independent journalism since 1892. Trusted by millions for fair, accurate, and in-depth coverage.</p>
+        </div>
+        <div class="f-col">
+          <div class="f-col-title">Sections</div>
+          <a href="#">Politics</a><a href="#">World</a><a href="#">Tech</a>
+        </div>
+        <div class="f-col">
+          <div class="f-col-title">Company</div>
+          <a href="#">About Us</a><a href="#">Careers</a><a href="#">Contact</a>
+        </div>
+        <div class="f-col">
+          <div class="f-col-title">Social</div>
+          <a href="#">Twitter / X</a><a href="#">Instagram</a><a href="#">Facebook</a>
+        </div>
+      </div>
+      <div class="f-bottom">
+        <p>© 2026 The Herald Media Group Ltd. All rights reserved.</p>
+        <p>Privacy Policy | Terms of Service</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function openNewsModal(title, tag, by, content, img) {
+      const modal = document.getElementById('news-modal');
+      const hero = document.querySelector('.modal-hero');
+
+      document.getElementById('m-title').innerText = title;
+      document.getElementById('m-tag').innerText = tag;
+      document.getElementById('m-by').innerHTML = by;
+      document.getElementById('m-content').innerHTML = content;
+
+      if (img) {
+        document.getElementById('m-img').src = img;
+        hero.style.display = 'block';
+      } else {
+        hero.style.display = 'none';
+      }
+
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeNewsModal() {
+      const modal = document.getElementById('news-modal');
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    // Close on ESC key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeNewsModal();
+    });
+
+    // Dynamic Date
+    function updateDate() {
+      const dateEl = document.getElementById('current-date');
+      const now = new Date();
+      const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+      dateEl.innerText = now.toLocaleDateString('en-US', options);
+    }
+    updateDate();
+  </script>
+
+</body>
+
+</html>

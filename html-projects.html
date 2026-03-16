@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Projects | Anvith Kumar</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #1e40af;
+            --accent: #3b82f6;
+            --dark: #1f2937;
+            --light: #6b7280;
+            --bg: #f9fafb;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 2rem;
+            left: 2rem;
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: opacity 0.3s;
+        }
+
+        .back-btn:hover {
+            opacity: 0.8;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: -3rem auto 4rem;
+            padding: 0 2rem;
+        }
+
+        .category-info {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .category-info h2 {
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border-color: var(--accent);
+        }
+
+        .icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-card h3 {
+            color: var(--primary);
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .project-card p {
+            color: var(--light);
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .open-btn {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--white);
+            padding: 0.8rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            text-align: center;
+            transition: background 0.3s;
+        }
+
+        .project-card:hover .open-btn {
+            background: var(--secondary);
+        }
+
+        footer {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--light);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="back-btn">← Back to Portfolio</a>
+        <h1>HTML Projects Collection</h1>
+    </header>
+
+    <div class="container">
+        <div class="category-info">
+            <h2>Semantic & Structural Design</h2>
+            <p>A showcase of projects built using HTML5, focusing on structured layouts, forms, and document architecture.</p>
+        </div>
+
+        <div class="project-grid">
+            <a href="firstpage.html" class="project-card" target="_blank">
+                <div class="icon">📄</div>
+                <h3>HTML Fundamentals</h3>
+                <p>An introduction to semantic tags, document structure, and web basics.</p>
+                <span class="open-btn">Open Project →</span>
+            </a>
+
+            <a href="facultytable.html" class="project-card" target="_blank">
+                <div class="icon">📊</div>
+                <h3>Faculty Data Table</h3>
+                <p>Structured presentation of academic data using semantic HTML tables.</p>
+                <span class="open-btn">Open Project →</span>
+            </a>
+
+            <a href="timetable.html" class="project-card" target="_blank">
+                <div class="icon">📅</div>
+                <h3>Class Timetable</h3>
+                <p>Complex table layout utilizing rowspan and colspan for schedule coordination.</p>
+                <span class="open-btn">Open Project →</span>
+            </a>
+
+            <a href="profilepage.html" class="project-card" target="_blank">
+                <div class="icon">👤</div>
+                <h3>Static Profile Page</h3>
+                <p>A clean structural layout for personal information and profile display.</p>
+                <span class="open-btn">Open Project →</span>
+            </a>
+
+            <a href="klhportal.html" class="project-card" target="_blank">
+                <div class="icon">🎓</div>
+                <h3>Institution Portal</h3>
+                <p>Semantic recreation of a university landing page with multi-section layout.</p>
+                <span class="open-btn">Open Project →</span>
+            </a>
+
+            <a href="passportform.html" class="project-card" target="_blank">
+                <div class="icon">🛂</div>
+                <h3>Service Registration</h3>
+                <p>Detailed input fields and accessibility features in a professional form design.</p>
+                <span class="open-btn">Open Project →</span>
+            </a>
+
+            <a href="form.html" class="project-card" target="_blank">
+                <div class="icon">📝</div>
+                <h3>Standard Data Form</h3>
+                <p>Mastering various HTML5 input types for efficient user data collection.</p>
+                <span class="open-btn">Open Project →</span>
+            </a>
+
+            <a href="mypage.html" class="project-card" target="_blank">
+                <div class="icon">🌱</div>
+                <h3>First Journey</h3>
+                <p>My very first project exploring the core syntax of web development.</p>
+                <span class="open-btn">Open Project →</span>
+            </a>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Anvith Kumar | HTML5 Showcase</p>
+    </footer>
+</body>
+</html>
+

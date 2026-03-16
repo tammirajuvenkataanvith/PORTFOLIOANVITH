@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anvith Kumar | Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --secondary: #1e40af;
+            --accent: #3b82f6;
+            --dark: #1f2937;
+            --light: #6b7280;
+            --bg: #f9fafb;
+            --white: #ffffff;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: var(--bg);
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .social-header {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            margin-left: 2rem;
+            padding-left: 2rem;
+            border-left: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .social-header a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.9rem;
+            opacity: 0.8;
+            transition: all 0.3s;
+        }
+
+        .social-header a:hover {
+            opacity: 1;
+            transform: translateY(-2px);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .hero .subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            opacity: 0.95;
+        }
+
+        .hero .location {
+            font-size: 1rem;
+            opacity: 0.85;
+        }
+
+        .profile-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid var(--white);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin: 2rem auto 0;
+            display: block;
+            object-fit: cover;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        section {
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--accent);
+            display: inline-block;
+        }
+
+        .about-content {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        .education-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .education-item {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            border-left: 4px solid var(--accent);
+        }
+
+        .education-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .education-item h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .education-item .grade {
+            color: var(--light);
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .education-item .duration {
+            color: var(--light);
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+
+        .current-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-5px);
+        }
+
+        .skill-category h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-category .icon {
+            font-size: 1.5rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .skill-tag {
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            color: var(--white);
+            padding: 0.6rem 1.2rem;
+            border-radius: 25px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: transform 0.2s;
+        }
+
+        .skill-tag:hover {
+            transform: scale(1.05);
+        }
+
+        .projects-intro {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.8rem 1.8rem;
+            border-radius: 30px;
+            border: 2px solid var(--accent);
+            background: transparent;
+            color: var(--primary);
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+        }
+
+        .project-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .project-link-card {
+            background: var(--white);
+            color: var(--dark);
+            padding: 2rem;
+            border-radius: 16px;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+        }
+
+        .project-link-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .project-link-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .project-link-card:hover::before {
+            opacity: 1;
+        }
+
+        .project-link-card .icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .project-link-card h3 {
+            font-size: 1.4rem;
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+        }
+
+        .project-link-card p {
+            font-size: 1rem;
+            color: var(--light);
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+            line-height: 1.6;
+        }
+
+        .project-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .p-tag {
+            background: #f0f4ff;
+            color: var(--primary);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        footer {
+            background: var(--dark);
+            color: var(--white);
+            text-align: center;
+            padding: 4rem 2rem;
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .hero .subtitle {
+                font-size: 1.1rem;
+            }
+            .nav-links {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .section-title {
+                font-size: 1.5rem;
+            }
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Anvith Kumar</div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">FWD Projects</a></li>
+            </ul>
+            <div class="social-header">
+                <a href="https://github.com/tammirajuvenkataanvith" target="_blank">GitHub</a>
+                <a href="https://www.codechef.com/users/anvithkumar191" target="_blank">CodeChef</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <img src="https://media.licdn.com/dms/image/v2/D5603AQFl-zTeeLVjiw/profile-displayphoto-scale_100_100/B56ZsLvfrpHYAc-/0/1765428559122?e=1775088000&v=beta&t=rGCM55UsY1NSxOY2G03qUBhMHIFLsgiD9vE3S_jabLM" alt="Anvith Kumar" class="profile-photo">
+            <h1>Tammiraju Venkata Anvith Kumar</h1>
+            <p class="subtitle">Engineering Student | Java Developer | Problem Solver</p>
+            <p class="location">📍 Hyderabad, Telangana, India</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <section id="about">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <p>Hello! I'm Anvith Kumar, a passionate engineering student currently pursuing my first year at <strong>KLH - Aziz Nagar</strong>. I have a strong foundation in programming, with expertise in <strong>Java</strong> and web technologies. My journey in technology started early, and I've been consistently developing my skills in software development and problem-solving.</p>
+                <p style="margin-top: 1rem;">I'm particularly interested in <strong>Data Structures and Algorithms</strong>, and I enjoy building projects that combine both backend logic and frontend design. I'm always eager to learn new technologies and take on challenging projects that push my boundaries.</p>
+            </div>
+        </section>
+
+        <section id="education">
+            <h2 class="section-title">Education</h2>
+            <div class="education-grid">
+                <div class="education-item">
+                    <h3>KLH - Koneru Lakshmaiah Education Foundation (Aziz Nagar) <span class="current-badge">Current</span></h3>
+                    <p class="grade">Bachelor of Engineering - First Year</p>
+                    <p class="duration">2024 - 2028 (Expected)</p>
+                </div>
+                <div class="education-item">
+                    <h3>Narayana Junior College</h3>
+                    <p class="grade">Intermediate (11th - 12th)</p>
+                    <p class="duration">2022 - 2024</p>
+                </div>
+                <div class="education-item">
+                    <h3>Shree Swaminarayan Gurukul International School</h3>
+                    <p class="grade">Secondary Education (5th - 10th)</p>
+                    <p class="duration">2017 - 2022</p>
+                </div>
+                <div class="education-item">
+                    <h3>Shums-The-School</h3>
+                    <p class="grade">Primary Education (LKG - 4th)</p>
+                    <p class="duration">2012 - 2017</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2 class="section-title">Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3><span class="icon">☕️</span> Programming Languages</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Java</span>
+                        <span class="skill-tag">Core Java</span>
+                        <span class="skill-tag">OOP Concepts</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3><span class="icon">🌐</span> Web Development</h3>
+                    <div class="skill-tags">
+                        <a href="html-projects.html" class="skill-tag" style="text-decoration: none;">HTML5</a>
+                        <a href="css-projects.html" class="skill-tag" style="text-decoration: none;">CSS3</a>
+                        <a href="js-projects.html" class="skill-tag" style="text-decoration: none;">JavaScript</a>
+                        <span class="skill-tag">Responsive Design</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3><span class="icon">🧮</span> Data Structures & Algorithms</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">DSA in Java</span>
+                        <span class="skill-tag">Problem Solving</span>
+                        <span class="skill-tag">Algorithm Design</span>
+                        <span class="skill-tag">Competitive Programming</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2 class="section-title">FWD Projects Hub</h2>
+            <div class="projects-intro">
+                <p>Welcome to my project hub. Explore my work by technology category below to see detailed implementations and live demos.</p>
+            </div>
+
+            <div class="project-links">
+                <a href="html-projects.html" class="project-link-card">
+                    <span class="icon">📄</span>
+                    <h3>HTML Projects</h3>
+                    <p>Semantic markup, structure, and accessibility focused projects.</p>
+                    <span class="p-tag">View Collection →</span>
+                </a>
+                <a href="css-projects.html" class="project-link-card">
+                    <span class="icon">🎨</span>
+                    <h3>CSS Projects</h3>
+                    <p>Modern styling, animations, and responsive design showcases.</p>
+                    <span class="p-tag">View Collection →</span>
+                </a>
+                <a href="js-projects.html" class="project-link-card">
+                    <span class="icon">⚡</span>
+                    <h3>JavaScript Projects</h3>
+                    <p>Dynamic functionality, logic, and interactive user experiences.</p>
+                    <span class="p-tag">View Collection →</span>
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Tammiraju Venkata Anvith Kumar. All rights reserved.</p>
+        <div style="margin-top: 1rem; display: flex; justify-content: center; gap: 2rem;">
+            <a href="https://github.com/tammirajuvenkataanvith" target="_blank" style="color: white; opacity: 0.8; text-decoration: none;">GitHub</a>
+            <a href="https://www.codechef.com/users/anvithkumar191" target="_blank" style="color: white; opacity: 0.8; text-decoration: none;">CodeChef</a>
+        </div>
+        <p style="margin-top: 1rem; opacity: 0.8;">Built with passion and dedication 🚀</p>
+    </footer>
+
+    <script>
+        // Smooth scroll for nav links
+        var links = document.querySelectorAll('nav a[href^="#"]');
+        for (var i = 0; i < links.length; i++) {
+            links[i].addEventListener('click', function(e) {
+                var href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    var target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
